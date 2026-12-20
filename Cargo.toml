@@ -1,0 +1,25 @@
+[package]
+name = "ajazz-ak820-max"
+version = "1.0.0"
+edition = "2021"
+description = "Native Rust CLI & GTK4 configurator for AJAZZ AK820 / AK820 Max keyboards on Linux"
+
+[[bin]]
+name = "ajazz-ak820"
+path = "src/bin/cli.rs"
+
+[[bin]]
+name = "ajazz-ak820-gui"
+path = "src/bin/gui.rs"
+
+[dependencies]
+libc = "0.2"
+serde_json = "1.0"
+gtk4 = { version = "0.9", features = ["v4_12"] }
+libadwaita = { version = "0.7", features = ["v1_5"] }
+cairo-rs = "0.20"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true

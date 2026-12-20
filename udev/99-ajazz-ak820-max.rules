@@ -1,0 +1,5 @@
+# AJAZZ AK820 / AK820 Max + Sino Wealth 258a:013b hidraw access.
+# Grants the active desktop user access to /dev/hidraw* without root.
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="0c45", ATTRS{idProduct}=="1007", MODE="0660", GROUP="input", TAG+="uaccess"
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="320f", ATTRS{idProduct}=="505b", MODE="0660", GROUP="input", TAG+="uaccess"
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="258a", ATTRS{idProduct}=="013b", MODE="0660", GROUP="input", TAG+="uaccess"
